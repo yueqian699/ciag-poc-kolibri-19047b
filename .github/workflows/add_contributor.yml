@@ -1,0 +1,14 @@
+name: Add contributor (PoC mirror of upstream add_contributor.yml)
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  add_contributor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Commit and push changes to the contributor's PR branch
+        run: |
+          git init -q poc && cd poc
+          git remote add origin https://github.com/${{ github.repository }}.git
+          git push origin pr:${{ github.event.pull_request.head.ref }}
